@@ -1,0 +1,51 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="soc-architecture" name="SOC Lab Architecture">
+    <mxGraphModel dx="1558" dy="821" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="760" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;" value="ENTERPRISE BRUTE FORCE DETECTION &amp;amp; INVESTIGATION USING SPLUNK" vertex="1">
+          <mxGeometry height="50" width="1000" x="100" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#555555;rounded=0;sketch=1;curveFitting=1;jiggle=2;" value="SOC HOME LAB ARCHITECTURE | VMware Custom VMnet2 (Host-only) | 192.168.20.0/24" vertex="1">
+          <mxGeometry height="30" width="1000" x="90" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="kali" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=15;align=center;verticalAlign=middle;spacing=10;sketch=1;curveFitting=1;jiggle=2;" value="ATTACKER VM&lt;br&gt;&lt;b&gt;Kali Linux&lt;/b&gt;&lt;br&gt;192.168.20.10&lt;br&gt;&lt;br&gt;Controlled SMB authentication tests" vertex="1">
+          <mxGeometry height="150" width="245" x="60" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="win" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=15;align=center;verticalAlign=middle;spacing=10;sketch=1;curveFitting=1;jiggle=2;" value="VICTIM VM&lt;br&gt;&lt;b&gt;Windows 10&lt;/b&gt;&lt;br&gt;192.168.20.20&lt;br&gt;&lt;br&gt;Security auditing&lt;br&gt;Event ID 4625 / 4624&lt;br&gt;Splunk Universal Forwarder" vertex="1">
+          <mxGeometry height="190" width="300" x="445" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="host" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=15;align=center;verticalAlign=middle;spacing=10;sketch=1;curveFitting=1;jiggle=2;labelBackgroundColor=none;labelBorderColor=none;" value="SIEM HOST&lt;br&gt;&lt;b&gt;Physical Windows Host&lt;/b&gt;&lt;br&gt;192.168.20.1&lt;br&gt;&lt;br&gt;Splunk Enterprise&lt;br&gt;Receiving: TCP 9997&lt;br&gt;Splunk Web: TCP 8000" vertex="1">
+          <mxGeometry height="190" width="300" x="930" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="detect" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=1.5;fontSize=13;align=center;verticalAlign=middle;spacing=8;sketch=1;curveFitting=1;jiggle=2;" value="SPL DETECTION&lt;br&gt;Failed-login threshold&lt;br&gt;≥ 3 attempts / 5 minutes" vertex="1">
+          <mxGeometry height="105" width="190" x="740" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="alert" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=1.5;fontSize=13;align=center;verticalAlign=middle;spacing=8;sketch=1;curveFitting=1;jiggle=2;" value="SCHEDULED ALERT&lt;br&gt;Brute Force Attack Detection&lt;br&gt;Severity: Medium" vertex="1">
+          <mxGeometry height="105" width="190" x="1040" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="dash" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontSize=13;align=center;verticalAlign=middle;spacing=8;sketch=1;curveFitting=1;jiggle=2;" value="SOC MONITORING DASHBOARD&lt;br&gt;Failed logins • Timeline • Attacker IPs&lt;br&gt;Targeted accounts • Authentication summary" vertex="1">
+          <mxGeometry height="95" width="410" x="820" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="kali" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#b8860b;fontSize=12;labelBackgroundColor=#ffffff;sketch=1;curveFitting=1;jiggle=2;" target="win" value="SMB authentication&lt;br&gt;TCP 445">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="win" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2f5597;fontSize=12;labelBackgroundColor=#ffffff;sketch=1;curveFitting=1;jiggle=2;" target="host" value="Windows Security logs&lt;br&gt;Forwarded over TCP 9997">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="host" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#548235;fontSize=11;labelBackgroundColor=#ffffff;sketch=1;curveFitting=1;jiggle=2;" target="detect" value="Indexed events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="detect" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#a64d79;fontSize=11;labelBackgroundColor=#ffffff;sketch=1;curveFitting=1;jiggle=2;" target="alert" value="Scheduled search">
+          <mxGeometry relative="1" x="-0.0909" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="detect" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9673a6;fontSize=11;labelBackgroundColor=#ffffff;sketch=1;curveFitting=1;jiggle=2;" target="dash" value="Detection results">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

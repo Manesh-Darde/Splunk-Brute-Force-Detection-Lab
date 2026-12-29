@@ -1,0 +1,4 @@
+index=main EventCode=4625 earliest=-24h
+| rex field=_raw "(?s)Account For Which Logon Failed:.*?Account Name:\s*(?<Target_Account>[^\r\n]+)"
+| where Target_Account="SOC_LabUser"
+| stats count as Failed_Attempts by Target_Account

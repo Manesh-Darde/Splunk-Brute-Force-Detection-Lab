@@ -1,0 +1,5 @@
+index=main EventCode=4625 earliest=-24h
+| rex field=_raw "Source Network Address:\s+(?<Source_IP>\S+)"
+| where Source_IP!="-" AND Source_IP!="" AND Source_IP!="127.0.0.1"
+| stats count as Failed_Attempts by Source_IP
+| sort - Failed_Attempts

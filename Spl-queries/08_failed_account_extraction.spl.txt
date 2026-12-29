@@ -1,0 +1,5 @@
+index=main EventCode=4625 earliest=-24h
+ rex field=_raw (s)Account For Which Logon Failed.Account Names(Failed_Account[^rn]+)
+ search Failed_Account=SOC_LabUser
+ table _time host Failed_Account EventCode
+ sort 0 _time

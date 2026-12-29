@@ -1,0 +1,9 @@
+index=main earliest=-24h (EventCode=4624 OR EventCode=4625)
+| rex field=_raw "(?s)Account For Which Logon Failed:.*?Account Name:\s*(?<Failed_Account>[^\r\n]+)"
+| rex field=_raw "(?s)New Logon:.*?Account Name:\s*(?<Successful_Account>[^\r\n]+)"
+| rex field=_raw "Source Network Address:\s+(?<Source_IP>\S+)"
+| eval Account=if(EventCode=4625,Failed_Account,Successful_Account)
+| where Account="SOC_LabUser"
+| eval Login_Status=if(EventCode=4625,"Failed","Successful")
+| table _time Account Login_Status Source_IP EventCode host
+| sort 0 _time

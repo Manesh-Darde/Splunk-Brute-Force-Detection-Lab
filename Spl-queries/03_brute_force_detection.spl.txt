@@ -1,0 +1,5 @@
+index=main EventCode=4625 earliest=-24h
+| search "SOC_LabUser" "192.168.20.10"
+| bin _time span=5m
+| stats count as Failed_Attempts by _time host
+| where Failed_Attempts >= 3

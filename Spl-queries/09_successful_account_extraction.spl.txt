@@ -1,0 +1,4 @@
+index=main earliest=-24h EventCode=4624
+| rex field=_raw "(?s)New Logon:.*?Account Name:\s*(?<Successful_Account>[^\r\n]+)"
+| search Successful_Account="SOC_LabUser"
+| table _time host Successful_Account EventCode

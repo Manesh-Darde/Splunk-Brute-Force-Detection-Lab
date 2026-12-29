@@ -1,0 +1,113 @@
+SOC Incident Investigation Report
+
+1. Incident Overview
+
+Project: Enterprise Brute Force Detection & Investigation Using Splunk
+
+Incident Type: Suspicious Authentication Activity – Brute Force Simulation
+
+Severity: Medium
+
+SIEM Platform: Splunk Enterprise
+
+Environment: Isolated VMware Host-Only Lab
+
+2. Lab Environment
+
+|         Component        |  IP Address   |
+|--------------------------|---------------|
+| Kali Linux – Attacker    | 192.168.20.10 |
+| Windows 10 – Victim      | 192.168.20.20 |
+| Splunk Enterprise – Host | 192.168.20.1  |
+
+Target Account: SOC_LabUser
+
+3. Incident Description
+
+A controlled SMB authentication attack simulation was performed from Kali Linux against a dedicated Windows lab account.
+
+Multiple incorrect password attempts were generated to simulate suspicious authentication activity.
+
+Windows Security logs were collected through Splunk Universal Forwarder and forwarded to Splunk Enterprise for monitoring and investigation.
+
+4. Evidence and Event Analysis
+
+Windows Event ID 4625 – Failed Logon
+
+The failed authentication events contained the following information:
+
+- Target Account: SOC_LabUser
+- Source IP: 192.168.20.10
+- Workstation: KALI
+- Logon Type: 3 – Network
+- Authentication Package: NTLM
+- Status: 0xC000006D
+- SubStatus: 0xC000006A
+
+The SubStatus indicates an incorrect password.
+
+Windows Event ID 4624 – Successful Logon
+
+Successful authentication events were also collected and examined to compare authentication activity.
+
+5. Detection Logic
+
+A Splunk SPL query was created to identify repeated failed login attempts.
+
+Detection conditions:
+
+- Windows Event ID: 4625
+- Target Account: SOC_LabUser
+- Attacker IP: 192.168.20.10
+- Threshold: 3 or more matching failed attempts
+- Time Window: 5 minutes
+
+The detection query groups events into five-minute intervals and identifies matching activity.
+
+6. Alert Configuration
+
+A scheduled Splunk alert was configured.
+
+Alert Name: Brute Force Attack Detection - SOC Lab
+
+Schedule: Every 5 minutes
+
+Severity: Medium
+
+Trigger Condition: Search returns matching results.
+
+The alert executions and triggered alert entries were verified in Splunk.
+
+7. Investigation Findings
+
+The investigation demonstrated:
+
+1. Failed SMB authentication events were generated successfully.
+2. Windows Security Event ID 4625 was received in Splunk.
+3. The source IP and targeted account were extracted from raw event data.
+4. SPL detection identified repeated failed authentication activity.
+5. Scheduled alerting generated triggered alert entries.
+6. Successful and failed authentication events were examined using Event IDs 4624 and 4625.
+
+8. Conclusion
+
+This project demonstrates a practical SOC Level 1 monitoring and investigation workflow using Splunk Enterprise.
+
+It covers security log collection, authentication monitoring, SPL-based detection, scheduled alert configuration, dashboard visualization and basic incident investigation.
+
+The exercise was performed in an isolated virtual lab for educational purposes.
+
+9. Tools Used
+
+- Splunk Enterprise
+- Splunk Universal Forwarder
+- Kali Linux
+- Windows 10
+- VMware Workstation
+- Windows Event Viewer
+- SPL
+- SMB
+
+10. Disclaimer
+
+All testing was conducted in an isolated, controlled lab environment using dedicated virtual machines and a dedicated lab account. No unauthorized systems were targeted.

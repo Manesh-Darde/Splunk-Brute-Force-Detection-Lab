@@ -1,0 +1,28 @@
+SOC Project Documentation
+
+This folder contains the technical documentation for the Enterprise Brute Force Detection & Investigation Using Splunk project.
+
+Documents
+
+1. SOC Incident Investigation Report
+
+File: SOC_Incident_Investigation_Report.md
+
+Describes the controlled SMB authentication simulation, Windows security events, Splunk detection logic, scheduled alert configuration and investigation findings.
+
+Project Scope
+
+The documentation covers:
+
+- Lab environment and network architecture.
+- Windows authentication event analysis.
+- Brute-force detection methodology.
+- SPL-based investigation.
+- Scheduled alert configuration.
+- SOC monitoring dashboard.
+- Investigation findings and conclusion.
+
+Purpose
+
+These documents demonstrate practical SOC monitoring and investigation skills using Splunk Enterprise in an isolated virtual lab environment.
+
