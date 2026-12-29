@@ -18,11 +18,11 @@ A controlled SMB login attack simulation was performed in an isolated virtual la
 
 ## Lab Environment
 
-| Component | Platform | IP Address |
-|---|---|---|
-| Attacker | Kali Linux | 192.168.20.10 |
-| Victim | Windows 10 | 192.168.20.20 |
-| SIEM | Splunk Enterprise on Windows Host | 192.168.20.1 |
+| Component |              Platform             | IP Address    |
+|-----------|-----------------------------------|---------------|
+| Attacker  | Kali Linux                        | 192.168.20.10 |
+| Victim    | Windows 10                        | 192.168.20.20 |
+| SIEM      | Splunk Enterprise on Windows Host | 192.168.20.1  |
 
 **Network:** VMware Custom VMnet2 – Host-only network  
 **Log Forwarding Port:** TCP 9997  
@@ -30,7 +30,7 @@ A controlled SMB login attack simulation was performed in an isolated virtual la
 **Log Collection:** Splunk Universal Forwarder
 
 ## Architecture
-
+![SOC Lab Architecture](architecture/SOC_Lab_Architecture.png)
 The lab consists of three main systems:
 
 1. Kali Linux – Performs controlled SMB authentication testing.
