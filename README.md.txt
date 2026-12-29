@@ -59,10 +59,10 @@ index=main EventCode=4625 earliest=-24h
 
 ## Windows Event IDs Investigated
 
-| Event ID | Description |
-|---|---|
-| 4624 | Successful logon |
-| 4625 | Failed logon |
+| Event ID |    Description   |
+|----------|------------------|
+|   4624   | Successful logon |
+|   4625   | Failed logon     |
 
 The investigation also examined authentication details such as source IP, target account, logon type and failure status.
 
