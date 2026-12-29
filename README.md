@@ -1,16 +1,16 @@
-**# Enterprise Brute Force Detection & Investigation Using Splunk
+Enterprise Brute Force Detection & Investigation Using Splunk
 
-**A Hands-On SOC Home Lab Project**
+A Hands-On SOC Home Lab Project
 
-## Project Overview
+1. Project Overview
 
 This project demonstrates a practical Security Operations Center (SOC) workflow using Splunk Enterprise.
 
 A controlled SMB authentication attack simulation was performed from Kali Linux against a dedicated Windows lab account. Windows Security logs were collected using Splunk Universal Forwarder and analyzed in Splunk Enterprise.
 
-SPL queries were developed to identify repeated failed authentication attempts, investigate suspicious login activity and generate scheduled alerts.
+SPL queries were developed to identify repeated failed authentication attempts, investigate suspicious login activity, and generate scheduled alerts.
 
-## Project Objectives
+2. Project Objectives
 
 - Simulate controlled failed SMB authentication attempts.
 - Collect Windows Security authentication events.
@@ -20,26 +20,21 @@ SPL queries were developed to identify repeated failed authentication attempts, 
 - Build a SOC monitoring dashboard.
 - Investigate failed and successful authentication events.
 
-## Lab Architecture
-
-The lab uses three main systems connected through an isolated VMware host-only network.
-
-![SOC Lab Architecture](architecture/SOC_Lab_Architecture.png)
-
-### Lab Components
+3. Lab Environment
 
 | Component | Role | IP Address |
 |---|---|---|
-| Kali Linux | Attacker machine | 192.168.20.10 |
-| Windows 10 | Victim machine | 192.168.20.20 |
-| Windows Host + Splunk | SIEM server | 192.168.20.1 |
+| Kali Linux | Attacker Machine | 192.168.20.10 |
+| Windows 10 | Victim Machine | 192.168.20.20 |
+| Windows Host + Splunk | SIEM Server | 192.168.20.1 |
 
-**Network:** VMware Custom VMnet2  
-**Subnet:** 192.168.20.0/24  
-**Forwarding Port:** TCP 9997  
-**Splunk Web Port:** TCP 8000
+Virtualization: VMware Workstation  
+Network: Custom VMnet2 Host-Only Network  
+Subnet: 192.168.20.0/24  
+Splunk Receiving Port: TCP 9997  
+Splunk Web Port: TCP 8000  
 
-## Tools & Technologies
+4. Tools & Technologies
 
 - Splunk Enterprise
 - Splunk Universal Forwarder
@@ -48,44 +43,40 @@ The lab uses three main systems connected through an isolated VMware host-only n
 - VMware Workstation
 - Windows Event Viewer
 - Search Processing Language (SPL)
-- SMB
+- SMB Protocol
 
-## Attack Simulation
+5. Attack Simulation
 
 A controlled SMB authentication test was performed from Kali Linux against the dedicated Windows lab account `SOC_LabUser`.
 
-The simulation generated failed authentication events that were collected from Windows Security logs.
+The simulation generated failed authentication events, which were collected from Windows Security logs and forwarded to Splunk Enterprise.
 
-### Attack Evidence
+The activity was performed in an isolated virtual lab environment.
 
-![Kali Attack Simulation](screenshots/04_Kali_Attack_Simulation.png)
+6 . Windows Event Analysis
 
-## Windows Event Analysis
-
-The investigation focused on two Windows Security Event IDs:
+The investigation focused on the following Windows Security Event IDs:
 
 | Event ID | Description |
 |---|---|
-| 4625 | Failed logon |
-| 4624 | Successful logon |
+| 4625 | Failed Logon |
+| 4624 | Successful Logon |
 
-The failed logon events included:
+Important event details observed:
 
-- Target account: SOC_LabUser
-- Source IP: 192.168.20.10
+- Target Account: SOC_LabUser
+- Source IP Address: 192.168.20.10
 - Workstation: KALI
 - Logon Type: 3 (Network)
 - Authentication Package: NTLM
 - Status: 0xC000006D
 - SubStatus: 0xC000006A
 
-### Windows Event Viewer Evidence
+7. Brute Force Detection Using SPL
 
-![Windows Event 4625](screenshots/03_Windows_Event_4625.png)
+A detection query was developed to identify repeated failed authentication attempts within a five-minute interval.
 
-## Brute Force Detection Using SPL
-
-A detection query was created to identify repeated failed login attempts within a five-minute interval.
+ Detection Query
 
 ```spl
 index=main EventCode=4625 earliest=-24h
@@ -96,21 +87,19 @@ index=main EventCode=4625 earliest=-24h
 | sort - _time
 ```
 
-**Detection conditions:**
+ Detection Logic
 
 - Event ID: 4625
-- Target account: SOC_LabUser
+- Target Account: SOC_LabUser
 - Source IP: 192.168.20.10
 - Threshold: 3 or more matching failed attempts
-- Time window: 5 minutes
+- Time Window: 5 minutes
 
-### Detection Evidence
+When the threshold is reached, the search identifies suspicious authentication activity.
 
-![Splunk Brute Force Detection](screenshots/05_Splunk_Brute_Force_Detection.png)
+8. Splunk SOC Dashboard
 
-## Splunk SOC Dashboard
-
-A seven-panel monitoring dashboard was created to visualize authentication activity.
+A seven-panel monitoring dashboard was created in Splunk Enterprise.
 
 The dashboard includes:
 
@@ -122,67 +111,67 @@ The dashboard includes:
 6. Detected Brute-Force Activity
 7. Authentication Event Summary
 
-### Dashboard Overview
+The dashboard provides visibility into authentication activity and helps an analyst investigate suspicious login patterns.
 
-![SOC Dashboard Overview](screenshots/01_SOC_Dashboard_Overview.png)
+9. Scheduled Alert Configuration
 
-### Dashboard Monitoring Panels
-
-![SOC Dashboard Panels](screenshots/02_SOC_Dashboard_Panels.png)
-
-## Scheduled Alert Configuration
-
-A scheduled Splunk alert was configured to identify repeated failed authentication attempts.
+A scheduled Splunk alert was configured to detect repeated failed authentication attempts.
 
 | Setting | Configuration |
 |---|---|
 | Alert Name | Brute Force Attack Detection - SOC Lab |
-| Schedule | Every 5 minutes |
+| Schedule | Every 5 Minutes |
 | Severity | Medium |
-| Trigger Condition | Search returns matching results |
-| Detection Threshold | 3 or more matching failed attempts |
+| Trigger Condition | Search Returns Matching Results |
+| Detection Threshold | 3 or More Matching Failed Attempts |
 
-### Triggered Alert Evidence
+The alert was tested through controlled authentication attempts, and triggered alert entries were observed in Splunk.
 
-![Splunk Triggered Alerts](screenshots/06_Splunk_Triggered_Alerts.png)
+10. Authentication Investigation
 
-## Authentication Investigation
+Failed and successful authentication events were analyzed for the dedicated lab account.
 
-Failed and successful authentication events were analyzed to understand login activity for the dedicated lab account.
+The investigation used Windows Event IDs 4625 and 4624 to understand authentication activity.
 
-The authentication summary dashboard panel compares Event ID 4625 and Event ID 4624.
+This helped demonstrate basic SOC investigation skills, including event analysis, account identification, source IP identification, and suspicious login detection.
 
-![Authentication Summary](screenshots/07_Splunk_Authentication_Summary.png)
-
-## Repository Structure
+11. Repository Structure
 
 ```text
 Splunk-Brute-Force-Detection-Lab/
 │
 ├── screenshots/
+│
 ├── spl-queries/
+│
 ├── architecture/
+│
 ├── documentation/
+│
 └── README.md
 ```
 
-## Key Learning Outcomes
+12. Key Learning Outcomes
 
-- Windows Security event monitoring.
-- SIEM log collection and forwarding.
-- SPL query development.
-- Authentication event investigation.
-- Brute-force detection methodology.
-- Scheduled alert configuration.
-- SOC dashboard development.
-- Basic security incident investigation.
+Through this project, I gained practical experience in:
 
-## Conclusion
+- Windows Security Event Monitoring
+- SIEM Log Collection and Forwarding
+- Splunk Search Processing Language (SPL)
+- Failed Login Analysis
+- Brute Force Detection Methodology
+- Scheduled Alert Configuration
+- SOC Dashboard Development
+- Basic Security Incident Investigation
 
-This project demonstrates a practical SOC Level 1 workflow, from controlled attack simulation and security log collection to detection, alerting, dashboard monitoring and investigation using Splunk Enterprise.
+13. Conclusion
 
-## Disclaimer
+This project demonstrates a practical SOC Level 1 workflow, starting with controlled attack simulation and security log collection, followed by detection, alerting, dashboard monitoring, and investigation using Splunk Enterprise.
+
+It helped strengthen my understanding of SIEM operations and the fundamentals of security monitoring and incident investigation.
+
+14. Disclaimer
 
 This project was performed in an isolated virtual lab environment for educational purposes. Only dedicated lab systems and accounts were used.
 
-This is a Splunk-based practical SOC lab project, not a custom-developed software application.**
+This is a Splunk-based practical SOC lab project, not a custom-developed software application.
